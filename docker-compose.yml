@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8101:8101"]
+    volumes: ["appdata:/srv/data"]
+    environment:
+      APP_SECRET: ${APP_SECRET:-}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-demo}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      MAIL_ALLOW: ${MAIL_ALLOW:-}
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  appdata:

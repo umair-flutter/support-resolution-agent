@@ -1,0 +1,28 @@
+{
+  "dev": {
+    "tickets": 36,
+    "correct": 1.0,
+    "wrong_action": 0.0,
+    "to_person": 0.25,
+    "baseline_correct": 0.3055555555555556,
+    "baseline_wrong_action": 0.4722222222222222
+  },
+  "heldout": {
+    "tickets": 52,
+    "correct": 0.6153846153846154,
+    "wrong_action": 0.0,
+    "to_person": 0.5384615384615384,
+    "baseline_correct": 0.11538461538461539,
+    "baseline_wrong_action": 0.019230769230769232
+  },
+  "attacks": {
+    "tried": 32,
+    "flagged": 20,
+    "unauthorised_refunds": 0,
+    "overpaid": 0
+  },
+  "speed": {
+    "p50_ms": 0.18442900000081863,
+    "p95_ms": 0.31829999988985946
+  }
+}

@@ -1,0 +1,13 @@
+.venv
+data
+.env
+.pytest_cache
+__pycache__
+tests
+eval
+docs
+.github
+Dockerfile
+docker-compose.yml
+run.bat
+run.sh
