@@ -2,6 +2,8 @@
 
 An agent that solves simple customer requests (refund, cancel, address, status) and sends the rest to a person.
 
+**Live demo:** https://support-resolution-agent-ten.vercel.app (log in with password `demo`; data resets from time to time)
+
 ![Screen of the program](docs/screen.jpg)
 
 > The customer is fictional and all data is synthetic. This is a portfolio project, not a finished product.

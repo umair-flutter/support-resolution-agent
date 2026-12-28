@@ -1,7 +1,9 @@
 """HTTP API and demo data for the support resolution agent."""
 from __future__ import annotations
 
+import os
 import random
+import threading
 
 from fastapi import HTTPException
 from pydantic import BaseModel, Field
@@ -148,8 +150,29 @@ def build(db_path=None, demo: bool = True):
     return app
 
 
-app = None
-
-
 def factory():
     return build()
+
+
+
+class _LazyApp:
+    """`app.main:app` for hosts that import an app object (Vercel).
+
+    The real app is built on the first request, so importing this module stays free
+    of side effects for tests and for `uvicorn app.main:factory --factory`.
+    """
+
+    def __init__(self):
+        self._app, self._lock = None, threading.Lock()
+
+    async def __call__(self, scope, receive, send):
+        if self._app is None:
+            with self._lock:
+                if self._app is None:
+                    if os.environ.get("VERCEL"):
+                        os.environ.setdefault("DATA_DIR", "/tmp/data")  # only /tmp is writable there
+                    self._app = build()
+        await self._app(scope, receive, send)
+
+
+app = _LazyApp()
